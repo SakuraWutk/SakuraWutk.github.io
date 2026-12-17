@@ -1,5 +1,7 @@
 #### Conference Papers
 
+- [C8] Yapeng Li, <strong>Tongkai Wu</strong>, Peng XU, Yongchen Wang, Jindong Tu, Longwei Liu, Bei Yu, Tinghuan Chen, "Towards Expert-Level Analog Layout Design: Large Language Model as Optimizer", International Conference on Learning Representations (ICLR), California, Apr. 26–30, 2027.
+
 - [C7] <strong>Tongkai Wu</strong>, Yapeng Li, Zuxun Duan, Weizhe Zhang, Jindong Tu, Chenyu Peng, Pengjia Li, Tinghuan Chen, "SPARK: A Constraint-Driven PCB Schematic Placement and Routing Framework for Readability", IEEE/ACM Proceedings Design, Automation and Test in Europe (DATE), Dresden, Mar. 22-24, 2027.
 
 - [C6] Yuxuan Zhao, Yuhao Ji, Boyi Shi, <strong>Tongkai Wu</strong>, Yutong Li, Tinghuan Chen, Bei Yu, "Beyond Pseudo-3D: Native 3D Physical Design with Joint Cross-Tier Optimization", IEEE/ACM Asian and South Pacific Design Automation Conference (ASPDAC), Tokyo, Jan. 25–28, 2027. <strong>(Invited Paper)</strong>
