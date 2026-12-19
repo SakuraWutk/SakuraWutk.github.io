@@ -96,7 +96,57 @@
       const span=X(-180)-origin;
       const textBottom=table.querySelector('p').getBoundingClientRect().bottom-top;
       const gap=profile.bottom-top-textBottom;
-      if(!mobile && gap>40 && span>250){
+      if(mobile){
+        const edge=profile.right-header.left,foot=profile.bottom-top;
+        const start=edge-32,room=left-edge;
+        const fade=(edge-start)/(left-start);
+        const blend=t=>{const v=Math.max(0,Math.min(t,1));return v*v*(3-2*v)};
+        back.push(`<defs>
+          <linearGradient id="inlet" gradientUnits="userSpaceOnUse" x1="${start}" x2="${left}">
+            <stop stop-color="#fff" stop-opacity="0"/>
+            <stop offset="${fade*.57}" stop-color="#fff" stop-opacity=".035"/>
+            <stop offset="${fade}" stop-color="#fff" stop-opacity=".36"/>
+            <stop offset="${fade+(1-fade)*.27}" stop-color="#fff"/>
+          </linearGradient>
+          <mask id="soft" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${foot+12}">
+            <rect width="${W}" height="${foot+12}" fill="url(#inlet)"/>
+          </mask>
+        </defs><g class="mobile-waves" mask="url(#soft)">`);
+        // Match the desktop treatment: only the highlights move.
+        const steps=Math.ceil((left-start)/2.5);
+        for(let band=0;band<2;band++){
+          const colour=band?'#149ca4':'#477fd3';
+          const line=u=>{
+            const points=[];
+            for(let k=0;k<=steps;k++){
+              const x=start+(left-start)*k/steps;
+              const q=(x-edge)/room;
+              const lift=blend((x-start)/(room*.65+edge-start));
+              const turn=blend((q-.39)/.61);
+              const beat=Math.sin(2*Math.PI*(q*.68-.35)+band*Math.PI);
+              const center=cy+13*(1-lift);
+              const spread=11+3*Math.cos(2*Math.PI*(q*.68-.35)+band);
+              const dy=(band?1:-1)*3+beat*8.5+u*spread;
+              const target=Math.abs(u)>.5?Math.sign(u)*49*sy:0;
+              const y=center+dy*(1-turn)+target*turn;
+              points.push(x.toFixed(1)+' '+y.toFixed(1));
+            }
+            return 'M'+points.join(' L');
+          };
+          for(let j=0;j<13;j++){
+            const u=j/6-1;
+            const d=line(u);
+            back.push(`<path d="${d}" stroke="${colour}" stroke-width=".92" opacity="${.37-.135*u*u}" fill="none"></path>`);
+            if(j===4||j===10){
+              const i=band+(j===4?0:2);
+              back.push(`<path class="pulse" d="${d}" pathLength="100" fill="none" stroke="${colour}" opacity=".9" stroke-linecap="round" stroke-width="2.1" stroke-dasharray="4 2 .5 113.5">
+              <animate attributeName="stroke-dashoffset" from="7" to="-113" dur="4.8s" begin="-${i*1.2+.1}s" repeatCount="indefinite"/></path>`);
+            }
+          }
+        }
+        back.push('</g>');
+      }
+      else if(gap>40 && span>250){
         const base=textBottom+gap*.58;
         const strength=Math.min(1,gap/76);
         const blend=t=>Math.min(1,Math.max(0,t))**2*(3-2*Math.min(1,Math.max(0,t)));
@@ -204,13 +254,15 @@
         const y=U(k*49);
         const fork=`M${forkX} ${cy} C${X(-144)} ${cy} ${X(-145)} ${y} ${left} ${y}`;
         const output=`M${right} ${y} C${X(145)} ${y} ${X(144)} ${cy} ${join} ${cy}`;
-        links.push(fork,output);
+        if(!mobile)links.push(fork);
+        links.push(output);
         out.push(output+exit);
         const innerRoute=` H${X(-83)} L${X(-77)} ${y-6*sy} H${X(-42)} L${X(-36)} ${y} H${X(37)} L${X(43)} ${y+6*sy} H${X(78)} L${X(84)} ${y} H${right}`;
-        const stream=fork+innerRoute+output.slice(output.indexOf(' C'));
+        const stream=(mobile?`M${left} ${y}`:fork)+innerRoute+output.slice(output.indexOf(' C'));
         effects.push(flash(stream,orange,5,(-2.6+k*1.6)+'s'));
       }
-      traces.push(dot(join,cy,orange,2.9),dot(forkX,cy,orange,2.9));
+      traces.push(dot(join,cy,orange,2.9));
+      if(!mobile)traces.push(dot(forkX,cy,orange,2.9));
       banks.push(open);
       banks.push(path('M-99 -72H99L103 -68V68L99 72H-99L-103 68V-68Z',blue,1.3,.68));
       banks.push(rect(-103,-72,206,144,'url(#film)',.9,4));
