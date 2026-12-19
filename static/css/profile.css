@@ -1,0 +1,15 @@
+.silicon {position:absolute;pointer-events:none;z-index:1}
+.silicon svg {display:block;width:100%;height:100%;overflow:visible}
+.silicon .block {cursor:pointer;pointer-events:auto;position:absolute;border:0;padding:0;background:transparent}
+.silicon .block:focus-visible {outline:1px dashed #275697;outline-offset:1px}
+.silicon .select {opacity:0;transition:opacity .2s}
+.silicon .select.hot {opacity:1}
+@media print{.silicon{display:none!important}}
+@media(prefers-reduced-motion:reduce){.silicon .select{transition:none}}
+.silicon .route-name{position:absolute;width:128px;font:normal 13px Georgia,"Times New Roman",serif;color:#224b8d;text-align:center;line-height:16px}
+
+/* Keep the border boxes for layout. Only the SVG paints their rules on screen. */
+@media screen {
+  #layout-content.has-signals #toptitle,
+  #layout-content.has-signals section h2 {border-bottom-color:transparent}
+}
