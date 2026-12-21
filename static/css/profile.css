@@ -1,15 +1,53 @@
-.silicon {position:absolute;pointer-events:none;z-index:1}
-.silicon svg {display:block;width:100%;height:100%;overflow:visible}
-.silicon .block {cursor:pointer;pointer-events:auto;position:absolute;border:0;padding:0;background:transparent}
-.silicon .block:focus-visible {outline:1px dashed #275697;outline-offset:1px}
-.silicon .select {opacity:0;transition:opacity .2s}
-.silicon .select.hot {opacity:1}
-@media print{.silicon{display:none!important}}
-@media(prefers-reduced-motion:reduce){.silicon .select{transition:none}}
-.silicon .route-name{position:absolute;width:128px;font:normal 13px Georgia,"Times New Roman",serif;color:#224b8d;text-align:center;line-height:16px}
-
-/* Keep the border boxes for layout. Only the SVG paints their rules on screen. */
-@media screen {
-  #layout-content.has-signals #toptitle,
-  #layout-content.has-signals section h2 {border-bottom-color:transparent}
+#playground {
+  position:absolute; top:0; height:0; pointer-events:none; user-select:none;
+  z-index:1; visibility:hidden; color:#202123;
 }
+@media screen {
+  #toptitle.play { border-color:transparent }
+  #playground.ready { visibility:visible }
+}
+#playground .clock { position:absolute; left:0; width:100%; overflow:visible }
+#playground .rex {
+  position:absolute; top:0; left:0; width:25.5px; height:18px;
+  transform-origin:50% 100%; will-change:transform
+}
+.rex img, .rex svg { position:absolute; inset:0; width:100%; height:100%; display:none }
+.rex .shown { display:block }
+.rex img {opacity:.90}
+.rex .tail {transform-origin:22px 26px;animation:swish 2.2s ease-in-out infinite}
+.rex .eye {transform-origin:36px 13px; animation:blink 3.1s infinite}
+@keyframes swish {0%,100%{transform:rotate(-4deg)} 34%{transform:rotate(11deg)} 65%{transform:rotate(-1deg)}}
+@keyframes blink {0%,87%,92%,100%{transform:scaleY(1)} 90%{transform:scaleY(.02)}}
+.nap {transform-origin:center bottom;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe {0%,100%{transform:scaleY(.96)} 50%{transform:scaleY(1.14)}}
+.dream,.value {position:absolute;top:0;left:0;display:none}
+.dream i {position:absolute;bottom:0;color:#68717e;font:italic bold 10px Georgia,serif;animation:snore 3s linear infinite both}
+.dream i:nth-child(2) {animation-delay:1s}
+.dream i:nth-child(3) {animation-delay:2s}
+@keyframes snore {
+  0% {opacity:0;transform:translate(0,1px) scale(.66)}
+  18% {opacity:.9}
+  70% {opacity:.78}
+  100% {opacity:0;transform:translate(14px,-18px) scale(1.18)}
+}
+.value {font:600 11px/1 ui-monospace,monospace;color:#db6c13}
+@media (prefers-reduced-motion: reduce) { #playground * {animation:none!important} }
+@media print { #playground {display:none} }
+/* The picture itself occludes the visitor while it is hiding. */
+.profile-photo.hideout {position:relative; z-index:2}
+.belly .foot {transform-origin:19px 25px;animation:kick 1.4s linear infinite}
+.belly .peek-eye,.belly.checking .cross {display:none}
+.belly.checking .peek-eye {display:block}
+@keyframes kick {0%,71%,88%,100%{transform:rotate(0)} 76%,84%{transform:rotate(-21deg)} 80%{transform:rotate(7deg)}}
+.snack,.sum,.puff {position:absolute;left:0;top:0}
+.snack,.sum {font:600 13px/18px ui-monospace,Menlo,monospace; text-align:center; white-space:nowrap}
+.snack {color:#df7018;width:18px;height:18px;background:#fff6e9;border-radius:50%;box-shadow:0 0 0 1px #f5c89c inset}
+.sum {display:none; padding:0 4px;border-radius:4px;color:#454d59;background:rgba(255,255,255,.96);font-size:12px}
+.sum b {color:#d96212}
+.puff {border-radius:50%;width:5px;height:5px;background:#959ba3}
+.puff:nth-child(3n) {background:none; border:1px solid #999fa9}
+#layout-content {touch-action:manipulation}
+.rex[data-action="hide"] .eye { r:2.1px }
+#playground .effects{position:absolute;pointer-events:none;display:none;overflow:hidden}
+#playground .aside{position:absolute;display:none;font:600 11px/16px ui-monospace,Menlo,monospace;white-space:nowrap;color:#9a531c;padding:0 3px;background:#fffe;border-radius:3px}
+#playground .loose{position:absolute;pointer-events:none;transform-origin:50% 90%;white-space:pre}

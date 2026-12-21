@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="static/assets/favicon.png">
   <link rel="stylesheet" href="jemdoc.css">
   <link rel="stylesheet" href="middle-layout.css">
-  <link rel="stylesheet" href="static/css/profile.css">
+  <link rel="stylesheet" href="static/css/profile.css?v=wild1">
 </head>
 <body>
   <main id="layout-content">
@@ -105,9 +105,35 @@
       <p>&copy; Tongkai Wu 2021-2026. All Rights Reserved.</p>
     </footer>
   </main>
-  <div class="silicon">
-    <svg aria-hidden="true"></svg>
+  <div id="playground" aria-hidden="true">
+    <svg class="clock" height="16" fill="none" stroke="#a5a7ab" stroke-linejoin="round" stroke-width="1.5">
+      <path/>
+      <circle class="bit" fill="#ea7a20" stroke="none" r="3"/>
+    </svg>
+    <span class="value"></span>
+    <div class="rex">
+      <svg class="rest" viewBox="0 0 51 36" fill="currentColor">
+        <path class="tail" d="M23 24C16 25 7 25 1 19Q3 27 21 30Z"/>
+        <path d="M11 25Q14 21 22 21C29 21 28 14 31 11Q34 7 39 10L47 10Q51 10 50 16L49 19L41 19L45 21L39 21L36 19Q34 19 33 23L37 24L37 27L35 25L32 25Q30 29 26 29L27 33L31 34L31 35L24 35L22 29L19 30L16 33L20 35L13 35L13 32L15 29Z"/>
+        <circle cx="36.3" cy="13" r="1.3" fill="#fff" class="eye"/>
+      </svg>
+      <svg class="nap" viewBox="0 0 51 36" fill="currentColor">
+        <path d="M0 28Q8 32 15 27Q22 20 31 26L34 25Q37 23 41 27L48 28Q51 30 49 35L35 35L32 33L31 35H21L19 33Q6 34 0 28"/>
+        <path d="M36 29q1.5 2 3 0M44 33h5" stroke="white" fill="none" stroke-width="1.1"/>
+      </svg>
+      <svg class="belly" viewBox="0 0 51 36" fill="currentColor">
+        <path d="M1 30Q8 32 14 27L12 19L16 18L21 25L24 24L25 17L30 17L29 26Q32 27 34 25L38 22L39 26L46 26Q50 26 50 30L49 34L36 35L31 32Q26 36 16 33Q4 34 1 30"/>
+        <path class="foot" d="M18 26L14 17L20 14L21 16L17 19L22 25Z"/>
+        <path d="M27 23L29 17L34 16L34 18L31 19L30 24Z"/>
+        <path class="cross" d="M36 28l4 4m-4 0l4-4" stroke="white" stroke-width="1.45" stroke-linecap="round"/>
+        <circle class="peek-eye" cx="38" cy="30" r="1.65" fill="white"/>
+        <path d="M44 30L50 30" stroke="white" stroke-width="1"/>
+      </svg>
+    </div>
+    <span class="sum"></span>
+    <div class="motes"></div>
+    <span class="dream"><i>z</i><i>z</i><i>Z</i></span>
   </div>
-  <script src="static/js/signals.js"></script>
+  <script src="static/js/signals.js?v=wild1"></script>
 </body>
 </html>
