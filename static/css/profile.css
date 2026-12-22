@@ -20,7 +20,7 @@
 @keyframes blink {0%,87%,92%,100%{transform:scaleY(1)} 90%{transform:scaleY(.02)}}
 .nap {transform-origin:center bottom;animation:breathe 2.8s ease-in-out infinite}
 @keyframes breathe {0%,100%{transform:scaleY(.96)} 50%{transform:scaleY(1.14)}}
-.dream,.value {position:absolute;top:0;left:0;display:none}
+.dream {position:absolute;top:0;left:0;display:none}
 .dream i {position:absolute;bottom:0;color:#68717e;font:italic bold 10px Georgia,serif;animation:snore 3s linear infinite both}
 .dream i:nth-child(2) {animation-delay:1s}
 .dream i:nth-child(3) {animation-delay:2s}
@@ -30,7 +30,6 @@
   70% {opacity:.78}
   100% {opacity:0;transform:translate(14px,-18px) scale(1.18)}
 }
-.value {font:600 11px/1 ui-monospace,monospace;color:#db6c13}
 @media (prefers-reduced-motion: reduce) { #playground * {animation:none!important} }
 @media print { #playground {display:none} }
 /* The picture itself occludes the visitor while it is hiding. */
